@@ -1,29 +1,51 @@
 # SmartIncidentSolver
 
-SmartIncidentSolver es una experiencia histórica de exploración de IA para asistir en la resolución de incidentes. El problema era reunir el contexto de un incidente y la información de referencia necesaria para orientar el análisis. La documentación conservada describe una exploración de recuperación de información y generación asistida.
+Exploración histórica de IA para reutilizar procedimientos documentados al diagnosticar incidentes recurrentes. El material disponible describe esa experiencia. La arquitectura y las pruebas de abajo son una propuesta con datos ficticios.
 
-## Patrón técnico para una demostración
+## Arquitectura de referencia para una reproducción
 
-Este diagrama describe el diseño de una demostración sintética de generación aumentada por recuperación (RAG). La arquitectura histórica sigue pendiente de verificación.
+Cada componente conserva la referencia al procedimiento para que una persona pueda revisar de dónde sale la sugerencia.
+
+| Componente | Entrada y salida | Responsabilidad |
+|---|---|---|
+| Ingesta | Procedimiento aprobado → fragmentos con identificador, revisión y sección | Mantener la referencia a la fuente y excluir documentos fuera del corpus. |
+| Recuperador | Consulta normalizada → fragmentos y referencias ordenados por relevancia | Buscar evidencia en el corpus. Puede usar búsqueda léxica o un índice vectorial según la evaluación. |
+| Generador | Consulta y fragmentos → borrador con referencias | Formular pasos de diagnóstico con la evidencia disponible. |
+| Validador de referencias | Borrador y fragmentos recuperados → respuesta revisable o abstención | Rechazar referencias que estén fuera del conjunto recuperado. La validez de una referencia y el respaldo de una afirmación se comprueban por separado. |
+| Revisión humana | Respuesta o abstención → siguiente acción de diagnóstico | Revisar la sugerencia antes de actuar sobre el incidente. |
+
+### Secuencia de consulta y revisión
 
 ```mermaid
-flowchart LR
-    A["Descripción del incidente"] --> B["Buscar en documentos autorizados"]
-    B --> C{"¿Hay una fuente pertinente?"}
-    C -- Sí --> D["Proponer una respuesta con fuentes"]
-    C -- No --> E["Explicar qué información falta"]
-    D --> F["Revisión por una persona"]
-    E --> F
+sequenceDiagram
+    actor O as Operador
+    participant R as Recuperador
+    participant I as Índice del corpus
+    participant G as Generador
+    participant V as Validador de referencias
+    O->>R: Consultar por el síntoma
+    R->>I: Buscar fragmentos autorizados
+    I-->>R: Fragmentos con identificador y revisión
+    alt Evidencia suficiente
+        R->>G: Consulta y fragmentos
+        R->>V: Fragmentos recuperados y referencias permitidas
+        G->>V: Borrador con referencias
+        alt Referencias presentes en los fragmentos
+            V-->>O: Borrador para revisión humana
+        else Referencia ausente o desconocida
+            V-->>O: Abstención con motivo
+        end
+    else Evidencia insuficiente
+        R-->>O: Solicitud de contexto adicional
+    end
 ```
 
-En una prueba con datos ficticios, un incidente de sincronización de registros podría recuperar un procedimiento de diagnóstico. La respuesta señalaría qué pasos se apoyan en ese procedimiento. Para una pregunta fuera del corpus, la prueba comprobaría si el sistema reconoce que la información disponible es insuficiente.
+### Evaluación prevista
 
-## Evidencia disponible
+| Escenario sintético | Resultado esperado | Medición |
+|---|---|---|
+| El corpus contiene el procedimiento aplicable | El recuperador encuentra la revisión esperada y el borrador enlaza la sección correcta. | Recuperación del fragmento esperado entre los primeros resultados y proporción de afirmaciones respaldadas. |
+| La pregunta está fuera del corpus | El sistema pide contexto o se abstiene. | Tasa de abstención en consultas fuera de alcance. |
+| El borrador cita una fuente desconocida | El validador rechaza la referencia. | Tasa de rechazo en casos con referencias no recuperadas. |
 
-| Afirmación | Alcance |
-|---|---|
-| Trabajo de exploración sobre incidentes | Descrito en material histórico conservado. |
-| Herramienta específica, índice y conexión entre recuperación y generación | Pendientes de corroborar mediante artefactos de implementación. |
-| Precisión, ahorro de tiempo y operación en producción | Sin una medición pública verificable. |
-
-La ficha presenta la experiencia y el problema de ingeniería. El diseño ilustrativo permite explicar qué resultados se medirían en una reproducción futura.
+Las notas históricas sustentan el relato de la exploración. Para atribuir estos componentes a la implementación original harían falta artefactos de ingesta, consulta al índice y conexión entre la recuperación y la generación.

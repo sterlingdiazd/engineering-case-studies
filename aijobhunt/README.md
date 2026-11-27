@@ -1,29 +1,28 @@
 # AIJobHunt
 
-AIJobHunt reúne en un mismo flujo tareas que suelen repetirse en cada búsqueda de empleo. El sistema encuentra ofertas, ayuda a evaluar su encaje con un perfil, prepara información para la postulación y registra el resultado. La automatización usa Python y Playwright para interactuar con formularios web y modelos de IA para asistir en la preparación del contenido.
-
-## Flujo de trabajo
+Automatiza tareas repetitivas de la búsqueda de empleo. Reúne ofertas, prioriza según el encaje con el perfil y prepara información para revisar antes de postularse. El seguimiento distingue el intento de envío de la confirmación.
 
 ```mermaid
 flowchart LR
-    A["Ofertas encontradas"] --> B["Evaluar encaje con el perfil"]
-    B --> C["Preparar información"]
-    C --> D["Revisar la postulación"]
-    D --> E["Intentar el envío"]
-    E --> F{"¿Hay evidencia de confirmación?"}
-    F -- Sí --> G["Registrar confirmación"]
-    F -- Pendiente --> H["Registrar intento pendiente"]
+    A["Oferta"] --> B["Evaluar encaje"]
+    B --> C["Preparar respuestas"]
+    C --> D["Revisar y autorizar"]
+    D --> E["Intentar envío"]
+    E --> F["Buscar comprobante"]
 ```
 
-## Ejemplo ilustrativo
-
-Una persona busca puestos de ingeniería de datos. El sistema registra una oferta, compara los requisitos con el perfil y prepara los datos que el formulario solicita. La persona revisa las respuestas antes de enviarlas. Si después del intento falta una confirmación, el seguimiento conserva el estado pendiente. Si se verifica un comprobante, el estado cambia a confirmado.
-
-| Estado | Evidencia |
+| Componente | Función |
 |---|---|
-| Detectada | Referencia de una oferta encontrada. |
-| Preparada | Datos y respuestas listos para revisar. |
-| Pendiente | Se intentó el envío y todavía falta corroborarlo. |
-| Confirmada | Existe evidencia atribuible a esa postulación. |
+| Evaluación de perfil | Normaliza términos y compara señales de la oferta con el perfil. |
+| Automatización web | Prepara el formulario y registra el resultado del intento. |
+| Verificación | Busca un comprobante atribuible a la postulación. |
+| Seguimiento | Conserva el estado pendiente mientras falte evidencia. |
 
-El caso muestra la separación entre preparación, revisión, envío y confirmación. El ejemplo usa información ficticia. El ahorro de tiempo y la tasa de confirmación requerirían una medición con una muestra y una línea base explícitas.
+```mermaid
+stateDiagram-v2
+    [*] --> Preparada
+    Preparada --> Pendiente: Intento registrado
+    Pendiente --> Confirmada: Comprobante correlacionado
+```
+
+Los diagramas ilustran el flujo. La tasa de confirmación y el ahorro de tiempo requieren mediciones propias.

@@ -1,5 +1,13 @@
 # Demostración sintética
 
-Desde la raíz del repositorio, ejecuta `python3 demo/verificar.py`. La prueba muestra un cambio aceptado y cuatro rechazos motivados por un dictamen antiguo, evidencia parcial, autorrevisión y un dictamen desfavorable.
+La demostración ilustra cómo una revisión se vincula con la versión del cambio que se examinó. Los escenarios usan participantes y cambios ficticios.
 
-Es un ejemplo independiente del contrato. Usa identidades y referencias ficticias y representa los niveles de prueba como etiquetas. La ejecución verifica el ejemplo, sin ejecutar el código privado del plugin ni medir la eficacia de un juez basado en IA.
+| Escenario | Resultado |
+|---|---|
+| El cambio coincide con la revisión favorable y tiene evidencia suficiente. | Aceptado. |
+| El cambio se actualizó después de revisarlo. | Rechazado por revisión desactualizada. |
+| Solo se presentó evidencia de una parte del recorrido. | Rechazado por cobertura insuficiente. |
+| La misma persona implementó y revisó el cambio. | Rechazado por falta de independencia. |
+| La revisión fue desfavorable. | Rechazado por resultado desfavorable. |
+
+Los cinco escenarios se verificaron en una simulación local del proceso.
