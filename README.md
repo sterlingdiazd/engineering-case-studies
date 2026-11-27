@@ -1,9 +1,11 @@
 # Casos de ingeniería
 
-| Caso | Qué se puede revisar |
-|---|---|
-| [SDLC Orchestration](sdlc-orchestration/) | Instalación, coordinación, aislamiento, validación de pruebas, revisión independiente y mejora continua. |
-| [AIJobHunt](aijobhunt/) | Descubrimiento, evaluación de encaje, preparación de postulaciones y verificación del resultado. |
-| [Sol y Luna](sol-y-luna/) | Funciones de la aplicación móvil y del panel administrativo, con la API que conecta ambos recorridos. |
+Cada ficha explica el propósito del proyecto, sus capacidades, un recorrido ilustrativo y la evidencia que respalda lo descrito.
 
-La [demostración sintética](demo/) describe cinco escenarios y sus resultados.
+| Proyecto | Qué se puede evaluar |
+|---|---|
+| [SDLC Orchestration](sdlc-orchestration/) | Coordinación de agentes, evidencia de pruebas y revisión de cambios de software. |
+| [AIJobHunt](aijobhunt/) | Automatización supervisada de postulaciones y verificación de resultados. |
+| [Sol y Luna](sol-y-luna/) | Coordinación entre clientes, personal de cuidado y administración. |
+
+La [demostración sintética de revisión de cambios](demo/) presenta cinco escenarios con datos ficticios y los resultados observados.
