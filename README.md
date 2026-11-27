@@ -2,9 +2,9 @@
 
 | Caso | Qué se puede revisar |
 |---|---|
-| [SDLC Orchestration](sdlc-orchestration/) | Capas del plugin, contratos, secuencia de revisión y estados de la cola de tareas. |
-| [AIJobHunt](aijobhunt/) | Automatización de la búsqueda de empleo y estados de verificación. |
-| [SmartIncidentSolver](smartincidentsolver/) | Evidencia histórica y arquitectura de referencia RAG, con secuencia y criterios de evaluación. |
-| [Sol y Luna](sol-y-luna/) | Aplicación móvil, panel administrativo y servicios de solicitudes de cuidado. |
+| [SDLC Orchestration](sdlc-orchestration/) | Instalación, coordinación, aislamiento, validación de pruebas, revisión independiente y mejora continua. |
+| [AIJobHunt](aijobhunt/) | Descubrimiento, evaluación de encaje, preparación de postulaciones y verificación del resultado. |
+| [SmartIncidentSolver](smartincidentsolver/) | Capacidades descritas históricamente y diseño propuesto de recuperación, validación y evaluación. |
+| [Sol y Luna](sol-y-luna/) | Funciones de la aplicación móvil y del panel administrativo, con la API que conecta ambos recorridos. |
 
 La [demostración sintética](demo/) describe cinco escenarios y sus resultados.
